@@ -1,0 +1,83 @@
+CREATE DATABASE MedicalReportAnalyser;
+
+USE MedicalReportAnalyser;
+CREATE TABLE PATIENT (
+    PatientID INT PRIMARY KEY,
+    Name VARCHAR(100) NOT NULL,
+    DOB DATE NOT NULL,
+    Gender VARCHAR(10),
+    PhoneNo VARCHAR(15)
+);
+
+CREATE TABLE DOCTOR (
+    DoctorID INT PRIMARY KEY,
+    DoctorName VARCHAR(100) NOT NULL,
+    Specialization VARCHAR(100)
+);
+CREATE TABLE CONSULTATION (
+    ConsultationID INT PRIMARY KEY,
+    PatientID INT NOT NULL,
+    DoctorID INT NOT NULL,
+    ConsultDate DATE NOT NULL,
+    Reason VARCHAR(255),
+
+    FOREIGN KEY (PatientID)
+        REFERENCES PATIENT(PatientID),
+
+    FOREIGN KEY (DoctorID)
+        REFERENCES DOCTOR(DoctorID)
+);
+CREATE TABLE MEDICAL_STAFF (
+    StaffID INT PRIMARY KEY,
+    StaffName VARCHAR(100) NOT NULL,
+    Role VARCHAR(50)
+);
+CREATE TABLE MEDICAL_REPORT (
+    ReportID INT PRIMARY KEY,
+    PatientID INT NOT NULL,
+    DoctorID INT NOT NULL,
+    StaffID INT NOT NULL,
+    ReportDate DATE NOT NULL,
+    ReportType VARCHAR(100),
+    Summary TEXT,
+
+    FOREIGN KEY (PatientID)
+        REFERENCES PATIENT(PatientID),
+
+    FOREIGN KEY (DoctorID)
+        REFERENCES DOCTOR(DoctorID),
+
+    FOREIGN KEY (StaffID)
+        REFERENCES MEDICAL_STAFF(StaffID)
+);
+CREATE TABLE LABORATORY (
+    LabID INT PRIMARY KEY,
+    LabName VARCHAR(100) NOT NULL,
+    PhoneNo VARCHAR(15),
+    City VARCHAR(50)
+);
+CREATE TABLE TEST (
+    TestID INT PRIMARY KEY,
+    LabID INT NOT NULL,
+    TestName VARCHAR(100) NOT NULL,
+    Unit VARCHAR(30),
+    NormalRange VARCHAR(100),
+
+    FOREIGN KEY (LabID)
+        REFERENCES LABORATORY(LabID)
+);
+
+CREATE TABLE REPORT_TEST (
+    ReportID INT,
+    TestID INT,
+    ResultValue VARCHAR(100),
+    IsAbnormal BOOLEAN,
+
+    PRIMARY KEY (ReportID, TestID),
+
+    FOREIGN KEY (ReportID)
+        REFERENCES MEDICAL_REPORT(ReportID),
+
+    FOREIGN KEY (TestID)
+        REFERENCES TEST(TestID)
+);

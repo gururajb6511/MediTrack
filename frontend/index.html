@@ -1,0 +1,334 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Medical Report Analyser</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <div class="logo-icon">+</div>
+            <div>
+                <h2>MedReport</h2>
+                <span>Analyser</span>
+            </div>
+        </div>
+
+        <nav>
+            <a href="#" class="nav-link active" onclick="showSection('dashboard')">
+                <span>⌂</span> Dashboard
+            </a>
+
+            <a href="#" class="nav-link" onclick="showSection('patients')">
+                <span>👤</span> Patients
+            </a>
+
+            <a href="#" class="nav-link" onclick="showSection('reports')">
+                <span>📋</span> Reports
+            </a>
+
+            <a href="#" class="nav-link" onclick="showSection('tests')">
+                <span>🧪</span> Test Results
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <p>Medical Report Analyser</p>
+            <small>DBMS Project</small>
+        </div>
+
+    </aside>
+
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Header -->
+        <header class="topbar">
+
+            <div>
+                <h1 id="page-title">Dashboard</h1>
+                <p>Medical Report Management System</p>
+            </div>
+
+            <div class="profile">
+                <div class="profile-icon">MR</div>
+                <div>
+                    <strong>Admin</strong>
+                    <small>Administrator</small>
+                </div>
+            </div>
+
+        </header>
+
+
+        <!-- Dashboard -->
+        <section id="dashboard" class="section active-section">
+
+            <div class="welcome-card">
+
+                <div>
+                    <h2>Welcome to Medical Report Analyser</h2>
+
+                    <p>
+                        Manage patients, medical reports and laboratory
+                        test results from one place.
+                    </p>
+
+                    <button onclick="showSection('patients')">
+                        Search Patient
+                    </button>
+                </div>
+
+                <div class="welcome-icon">
+                    +
+                </div>
+
+            </div>
+
+
+            <!-- Statistics -->
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-icon blue">👤</div>
+
+                    <div>
+                        <span>Total Patients</span>
+                        <h2 id="patientCount">10</h2>
+                    </div>
+                </div>
+
+
+                <div class="stat-card">
+                    <div class="stat-icon purple">👨‍⚕️</div>
+
+                    <div>
+                        <span>Total Doctors</span>
+                        <h2 id="doctorCount">4</h2>
+                    </div>
+                </div>
+
+
+                <div class="stat-card">
+                    <div class="stat-icon green">📋</div>
+
+                    <div>
+                        <span>Medical Reports</span>
+                        <h2 id="reportCount">19</h2>
+                    </div>
+                </div>
+
+
+                <div class="stat-card">
+                    <div class="stat-icon red">⚠️</div>
+
+                    <div>
+                        <span>Abnormal Results</span>
+                        <h2 id="abnormalCount">0</h2>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- Quick Actions -->
+            <div class="content-card">
+
+                <div class="card-header">
+                    <div>
+                        <h2>Quick Actions</h2>
+                        <p>Access commonly used features</p>
+                    </div>
+                </div>
+
+
+                <div class="quick-actions">
+
+                    <button onclick="showSection('patients')">
+                        <span>👤</span>
+                        <strong>Search Patients</strong>
+                        <small>Find patient information</small>
+                    </button>
+
+                    <button onclick="showSection('reports')">
+                        <span>📋</span>
+                        <strong>Medical Reports</strong>
+                        <small>View patient reports</small>
+                    </button>
+
+                    <button onclick="showSection('tests')">
+                        <span>🧪</span>
+                        <strong>Test Results</strong>
+                        <small>View laboratory results</small>
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Patients -->
+        <section id="patients" class="section">
+
+            <div class="content-card">
+
+                <div class="card-header">
+                    <div>
+                        <h2>Patient Search</h2>
+                        <p>Search patient details using Patient ID</p>
+                    </div>
+                </div>
+
+
+                <div class="search-box">
+
+                    <input
+                        type="number"
+                        id="patientId"
+                        placeholder="Enter Patient ID e.g. 101"
+                    >
+
+                    <button onclick="searchPatient()">
+                        Search
+                    </button>
+
+                </div>
+
+
+                <div id="patientResult" class="result-area">
+
+                    <div class="empty-state">
+                        <span>👤</span>
+                        <h3>Search for a patient</h3>
+                        <p>Enter a Patient ID to view details.</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Reports -->
+        <section id="reports" class="section">
+
+            <div class="content-card">
+
+                <div class="card-header">
+                    <div>
+                        <h2>Medical Reports</h2>
+                        <p>Patient medical report information</p>
+                    </div>
+
+                    <button class="secondary-btn" onclick="loadReports()">
+                        Refresh
+                    </button>
+                </div>
+
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Report ID</th>
+                                <th>Patient</th>
+                                <th>Doctor</th>
+                                <th>Date</th>
+                                <th>Report Type</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="reportsTable">
+
+                            <tr>
+                                <td colspan="5" class="loading">
+                                    Click Refresh to load reports
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Tests -->
+        <section id="tests" class="section">
+
+            <div class="content-card">
+
+                <div class="card-header">
+
+                    <div>
+                        <h2>Test Results</h2>
+                        <p>Laboratory test results and abnormal values</p>
+                    </div>
+
+                    <button class="secondary-btn" onclick="loadTests()">
+                        Refresh
+                    </button>
+
+                </div>
+
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Patient</th>
+                                <th>Test</th>
+                                <th>Result</th>
+                                <th>Unit</th>
+                                <th>Normal Range</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="testsTable">
+
+                            <tr>
+                                <td colspan="6" class="loading">
+                                    Click Refresh to load test results
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
+```
